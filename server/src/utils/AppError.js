@@ -2,10 +2,10 @@ class AppError extends Error {
   constructor(message, statusCode) {
     super(message);
     this.statusCode = statusCode;
-    // check if statuscode start with 4   and if so  the status will be  failed unless it will be error
-    this.status = `${statusCode}`.startsWith(4) ? "failed" : "error";
+    this.status = `${statusCode}`.startsWith("4") ? "failed" : "error";
     this.isOperational = true;
     Error.captureStackTrace(this, this.constructor);
   }
 }
+
 module.exports = AppError;

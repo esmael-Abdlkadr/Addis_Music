@@ -19,7 +19,6 @@ exports.verifyAccessToken = (token) => {
     const user = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
     return user;
   } catch (error) {
-    console.error("Error verifying access token:", error);
     return null;
   }
 };
@@ -29,7 +28,6 @@ exports.verifyRefreshToken = (token) => {
     const user = jwt.verify(token, process.env.REFRESH_TOKEN_SECRET);
     return user;
   } catch (error) {
-    console.error("Error verifying refresh token:", error);
     return null;
   }
 };
